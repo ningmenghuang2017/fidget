@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf7ff">
+  <meta name="description" content="A cozy little place to play with fidgets and slime.">
+  <title>Fidget Cove | A little place to unwind</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- The menu links jump to each part of the page. -->
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Fidget Cove home"><span class="brand-icon" aria-hidden="true">✦</span> fidget<span>cove</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#fidgets">Fidgets</a>
+      <a href="#slime">Slime</a>
+      <a href="#more">More fun</a>
+    </nav>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Sound on. Turn sound off.">♪ <span>Sound on</span></button>
+  </header>
+
+  <main>
+    <!-- A friendly introduction to the website. -->
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true">✳</span> YOUR LITTLE HAPPY PLACE</p>
+        <h1>Take a break.<br><em>Make it satisfying.</em></h1>
+        <p class="hero-description">Pop, squish, and play your way to a little moment of calm. There’s always something fun waiting for you here.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#fidgets">Let’s play <span aria-hidden="true">↗</span></a>
+          <a class="button button-text" href="#slime">Meet the slime <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="hero-note"><span aria-hidden="true">✦ ✦ ✦</span> Made for little moments of joy</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <span class="art-sparkle sparkle-one">✳</span><span class="art-sparkle sparkle-two">✦</span>
+        <div class="hero-bubble"><span>☺</span></div>
+        <div class="floating-label label-top">a little squish <span>♡</span></div>
+        <div class="floating-label label-bottom"><span>✦</span> a lot of happy</div>
+      </div>
+      <div class="hero-bottom"><span>SCROLL FOR THE FUN</span><span aria-hidden="true">↓</span></div>
+    </section>
+
+    <!-- Each fidget is a button so it works with a mouse, touch, or keyboard. -->
+    <section class="section fidgets-section" id="fidgets">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / PICK YOUR FAVORITE</p><h2>Meet the fidgets<span class="heading-dot">.</span></h2></div>
+        <p>Five tiny ways to have a big moment of fun. Tap one and see what happens!</p>
+      </div>
+      <div class="fidget-grid">
+        <article class="fidget-card card-blue">
+          <div class="card-top"><span>01</span><span>POP IT</span></div>
+          <button class="toy toy-pop" type="button" data-sound="pop" aria-label="Pop the bubble"><span aria-hidden="true"></span></button>
+          <h3>Bubble pop</h3><p>Go on, pop it again.</p><span class="tap-hint">TAP TO POP ↗</span>
+        </article>
+        <article class="fidget-card card-pink">
+          <div class="card-top"><span>02</span><span>SQUISH IT</span></div>
+          <button class="toy toy-ball" type="button" data-sound="squish" aria-label="Squish the happy ball"><span aria-hidden="true">☺</span></button>
+          <h3>Happy squish</h3><p>A little squeeze, please.</p><span class="tap-hint">TAP TO SQUISH ↗</span>
+        </article>
+        <article class="fidget-card card-purple">
+          <div class="card-top"><span>03</span><span>SPIN IT</span></div>
+          <button class="toy toy-spinner" type="button" data-sound="spin" aria-label="Spin the fidget spinner"><span class="spinner-shape" aria-hidden="true">✿</span></button>
+          <h3>Flower spinner</h3><p>Give it a little whirl.</p><span class="tap-hint">TAP TO SPIN ↗</span>
+        </article>
+        <article class="fidget-card card-yellow">
+          <div class="card-top"><span>04</span><span>CLICK IT</span></div>
+          <button class="toy toy-switch" type="button" data-sound="click" aria-label="Click the switch" aria-pressed="false"><span aria-hidden="true"></span></button>
+          <h3>Clicky switch</h3><p>Click, click, hooray!</p><span class="tap-hint">TAP TO CLICK ↗</span>
+        </article>
+        <article class="fidget-card card-mint">
+          <div class="card-top"><span>05</span><span>SQUEEZE IT</span></div>
+          <button class="toy toy-mochi" type="button" data-sound="squish" aria-label="Squeeze the mochi cat"><span aria-hidden="true">ᴗ</span></button>
+          <h3>Mochi cat</h3><p>Soft paws, happy heart.</p><span class="tap-hint">TAP TO SQUEEZE ↗</span>
+        </article>
+      </div>
+      <p class="section-footnote"><span aria-hidden="true">✳</span> Play as many times as you like. There are no rules here.</p>
+    </section>
+
+    <!-- Pick a color, then press the slime to squish it. -->
+    <section class="section slime-section" id="slime">
+      <div class="slime-copy">
+        <p class="eyebrow">02 / SOMETHING SQUISHY</p>
+        <h2>It’s slime time<span class="heading-dot">.</span></h2>
+        <p>Pick a color, then give your slime a squish. It’s all the fun, without the sticky fingers.</p>
+        <p class="color-label" id="color-label">PICK A COLOR <span aria-hidden="true">↘</span></p>
+        <div class="color-options" role="group" aria-labelledby="color-label">
+          <button class="color-choice selected" type="button" data-color="blue" aria-label="Blue slime" aria-pressed="true"></button>
+          <button class="color-choice color-pink" type="button" data-color="pink" aria-label="Pink slime" aria-pressed="false"></button>
+          <button class="color-choice color-purple" type="button" data-color="purple" aria-label="Purple slime" aria-pressed="false"></button>
+          <button class="color-choice color-green" type="button" data-color="green" aria-label="Green slime" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div class="slime-playground">
+        <span class="slime-star slime-star-one" aria-hidden="true">✦</span><span class="slime-star slime-star-two" aria-hidden="true">✳</span>
+        <button class="slime-blob slime-blue" id="slime-blob" type="button" aria-label="Squish the slime"><span aria-hidden="true">☺</span></button>
+        <span class="slime-caption">Psst... tap the slime!</span>
+      </div>
+    </section>
+
+    <!-- The surprise button changes the message without leaving the page. -->
+    <section class="section more-section" id="more">
+      <div class="more-card">
+        <div><p class="eyebrow">03 / A LITTLE EXTRA JOY</p><h2>Need a happy thought?</h2><p id="happy-thought" aria-live="polite">You make the world a little brighter just by being you.</p><button class="button button-light" id="thought-button" type="button">Surprise me <span aria-hidden="true">✦</span></button></div>
+        <div class="happy-sun" aria-hidden="true">✺<span>☺</span></div>
+      </div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-icon" aria-hidden="true">✦</span> fidget<span>cove</span></a><p>A little place to pause &amp; play. <span aria-hidden="true">♡</span></p><a href="#home">Back to top ↑</a></footer>
+</body>
+</html>
