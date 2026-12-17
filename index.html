@@ -37,47 +37,47 @@
       <div class="hero-art" aria-hidden="true">
         <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
         <span class="art-sparkle sparkle-one">✳</span><span class="art-sparkle sparkle-two">✦</span>
-        <div class="hero-bubble"><span>☺</span></div>
+        <div class="hero-bubble"></div>
         <div class="floating-label label-top">a little squish <span>♡</span></div>
         <div class="floating-label label-bottom"><span>✦</span> click, squish, spin</div>
       </div>
       <div class="hero-bottom"><span>SCROLL FOR THE FUN</span><span aria-hidden="true">↓</span></div>
     </section>
 
-    <!-- Each fidget is a button so it works with a mouse, touch, or keyboard. -->
+    <!-- Each button opens a full-screen slime playground. -->
     <section class="section fidgets-section" id="fidgets">
       <div class="section-heading">
-        <div><p class="eyebrow">01 / FIDGETS</p><h2>Choose a fidget<span class="heading-dot">.</span></h2></div>
-        <p>Tap a toy to try it. You can press the buttons as many times as you like.</p>
+        <div><p class="eyebrow">01 / SLIME LAB</p><h2>Choose a slime<span class="heading-dot">.</span></h2></div>
+        <p>Each slime moves differently. Open one to change its gravity and bounce.</p>
       </div>
       <div class="fidget-grid">
         <article class="fidget-card card-blue">
-          <div class="card-top"><span>01</span><span>POP IT</span></div>
-          <button class="toy toy-pop" type="button" data-sound="pop" aria-label="Pop the bubble"><span aria-hidden="true"></span></button>
-          <h3>Bubble pop</h3><p>Go on, pop it again.</p><span class="tap-hint">TAP TO POP ↗</span>
+          <div class="card-top"><span>01</span><span>CLASSIC</span></div>
+          <button class="toy slime-toy slime-classic" type="button" data-slime="classic" aria-label="Open classic blue slime"><span aria-hidden="true"></span></button>
+          <h3>Classic slime</h3><p>Soft and wobbly.</p><span class="tap-hint">OPEN SLIME ↗</span>
         </article>
         <article class="fidget-card card-pink">
-          <div class="card-top"><span>02</span><span>SQUISH IT</span></div>
-          <button class="toy toy-ball" type="button" data-sound="squish" aria-label="Squish the happy ball"><span aria-hidden="true">☺</span></button>
-          <h3>Squishy ball</h3><p>Press to give it a squeeze.</p><span class="tap-hint">TAP TO SQUISH ↗</span>
+          <div class="card-top"><span>02</span><span>FLOATY</span></div>
+          <button class="toy slime-toy slime-float" type="button" data-slime="float" aria-label="Open floaty pink slime"><span aria-hidden="true"></span></button>
+          <h3>Floaty slime</h3><p>Drifts upward.</p><span class="tap-hint">OPEN SLIME ↗</span>
         </article>
         <article class="fidget-card card-purple">
-          <div class="card-top"><span>03</span><span>SPIN IT</span></div>
-          <button class="toy toy-spinner" type="button" data-sound="spin" aria-label="Spin the fidget spinner"><span class="spinner-shape" aria-hidden="true">✿</span></button>
-          <h3>Flower spinner</h3><p>Give it a little whirl.</p><span class="tap-hint">TAP TO SPIN ↗</span>
+          <div class="card-top"><span>03</span><span>BOUNCY</span></div>
+          <button class="toy slime-toy slime-bouncy" type="button" data-slime="bouncy" aria-label="Open bouncy purple slime"><span aria-hidden="true"></span></button>
+          <h3>Bouncy slime</h3><p>Springs back quickly.</p><span class="tap-hint">OPEN SLIME ↗</span>
         </article>
         <article class="fidget-card card-yellow">
-          <div class="card-top"><span>04</span><span>CLICK IT</span></div>
-          <button class="toy toy-switch" type="button" data-sound="click" aria-label="Click the switch" aria-pressed="false"><span aria-hidden="true"></span></button>
-          <h3>Clicky switch</h3><p>Press to move the switch.</p><span class="tap-hint">TAP TO CLICK ↗</span>
+          <div class="card-top"><span>04</span><span>HEAVY</span></div>
+          <button class="toy slime-toy slime-heavy" type="button" data-slime="heavy" aria-label="Open heavy yellow slime"><span aria-hidden="true"></span></button>
+          <h3>Heavy slime</h3><p>Falls down slowly.</p><span class="tap-hint">OPEN SLIME ↗</span>
         </article>
         <article class="fidget-card card-mint">
-          <div class="card-top"><span>05</span><span>SQUEEZE IT</span></div>
-          <button class="toy toy-mochi" type="button" data-sound="squish" aria-label="Squeeze the mochi cat"><span aria-hidden="true">ᴗ</span></button>
-          <h3>Mochi cat</h3><p>Press to squeeze the cat.</p><span class="tap-hint">TAP TO SQUEEZE ↗</span>
+          <div class="card-top"><span>05</span><span>WOBBLY</span></div>
+          <button class="toy slime-toy slime-wobbly" type="button" data-slime="wobbly" aria-label="Open wobbly green slime"><span aria-hidden="true"></span></button>
+          <h3>Wobbly slime</h3><p>Wiggles from side to side.</p><span class="tap-hint">OPEN SLIME ↗</span>
         </article>
       </div>
-      <p class="section-footnote"><span aria-hidden="true">✳</span> These fidgets are just for fun.</p>
+      <p class="section-footnote"><span aria-hidden="true">✳</span> Change the sliders inside a slime to adjust how it moves.</p>
     </section>
 
     <!-- Pick a color, then press the slime to squish it. -->
@@ -96,19 +96,41 @@
       </div>
       <div class="slime-playground">
         <span class="slime-star slime-star-one" aria-hidden="true">✦</span><span class="slime-star slime-star-two" aria-hidden="true">✳</span>
-        <button class="slime-blob slime-blue" id="slime-blob" type="button" aria-label="Squish the slime"><span aria-hidden="true">☺</span></button>
-        <span class="slime-caption">Tap the slime to squish it</span>
+        <button class="slime-blob slime-blue" id="slime-blob" type="button" data-slime="classic" aria-label="Open the slime playground"></button>
+        <span class="slime-caption">Tap the slime to open its playground</span>
       </div>
     </section>
 
-    <!-- The button shows a different break idea each time. -->
+    <!-- Start a bubble-popping game in its own full-screen view. -->
     <section class="section more-section" id="more">
       <div class="more-card">
-        <div><p class="eyebrow">03 / SOMETHING ELSE</p><h2>Take a short break</h2><p id="happy-thought" aria-live="polite">Try stretching your hands for a few seconds.</p><button class="button button-light" id="thought-button" type="button">Another idea <span aria-hidden="true">↻</span></button></div>
-        <div class="happy-sun" aria-hidden="true">✺<span>☺</span></div>
+        <div><p class="eyebrow">03 / BUBBLE GAME</p><h2>Pop some bubbles</h2><p>Bubbles appear on the screen. Tap them to pop them and keep score.</p><button class="button button-light" id="start-bubble-game" type="button">Open bubble pop <span aria-hidden="true">↗</span></button></div>
+        <div class="bubble-art" aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
     </section>
   </main>
+  <!-- The dialog fills the screen and closes with its button or the Escape key. -->
+  <dialog class="play-dialog slime-dialog" id="slime-dialog" aria-labelledby="slime-dialog-title">
+    <div class="dialog-shell">
+      <header class="dialog-header"><div><p class="eyebrow">SLIME PLAYGROUND</p><h2 id="slime-dialog-title">Classic slime</h2></div><button class="close-dialog" type="button" data-close-dialog aria-label="Close slime playground">×</button></header>
+      <div class="slime-stage"><button class="stage-slime slime-classic" id="stage-slime" type="button" aria-label="Squish the slime"></button></div>
+      <div class="slime-controls">
+        <label for="gravity-control"><span>Gravity</span><output id="gravity-value" for="gravity-control">30%</output></label>
+        <input id="gravity-control" type="range" min="-100" max="100" step="10" value="30">
+        <p class="control-hint">Negative gravity floats up. Positive gravity pulls down.</p>
+        <label for="bounce-control"><span>Bounce</span><output id="bounce-value" for="bounce-control">60%</output></label>
+        <input id="bounce-control" type="range" min="0" max="100" step="10" value="60">
+      </div>
+    </div>
+  </dialog>
+  <dialog class="play-dialog bubble-dialog" id="bubble-dialog" aria-labelledby="bubble-title">
+    <div class="bubble-game">
+      <header class="dialog-header"><div><p class="eyebrow">BUBBLE GAME</p><h2 id="bubble-title">Pop the bubbles</h2></div><button class="close-dialog" type="button" data-close-dialog aria-label="Close bubble game">×</button></header>
+      <p class="bubble-score">Popped: <output id="bubble-score">0</output></p>
+      <div class="bubble-field" id="bubble-field" aria-label="Bubbles to pop"></div>
+      <button class="button button-light" id="restart-bubbles" type="button">Start again</button>
+    </div>
+  </dialog>
   <footer><a class="brand" href="#home"><span class="brand-icon" aria-hidden="true">✦</span> fidget<span>cove</span></a><p>A small collection of fidgets and activities.</p><a href="#home">Back to top ↑</a></footer>
 </body>
 </html>
