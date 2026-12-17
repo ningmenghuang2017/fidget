@@ -37,10 +37,10 @@ soundButton.addEventListener("click", () => {
 // Each slime gets its own color, name, and starting physics settings.
 const slimeSettings = {
   classic: { name: "Classic slime", gravity: 30, bounce: 60 },
-  float: { name: "Floaty slime", gravity: -50, bounce: 30 },
-  bouncy: { name: "Bouncy slime", gravity: 10, bounce: 90 },
-  heavy: { name: "Heavy slime", gravity: 75, bounce: 30 },
-  wobbly: { name: "Wobbly slime", gravity: 25, bounce: 60 }
+  float: { name: "Floaty slime", gravity: -70, bounce: 20 },
+  bouncy: { name: "Bouncy slime", gravity: 0, bounce: 100 },
+  heavy: { name: "Heavy slime", gravity: 90, bounce: 10 },
+  wobbly: { name: "Wobbly slime", gravity: 10, bounce: 75 }
 };
 const slimeDialog = document.querySelector("#slime-dialog");
 const slimeDialogTitle = document.querySelector("#slime-dialog-title");
@@ -56,6 +56,7 @@ function updateSlimeControls() {
   document.querySelector("#bounce-value").textContent = `${bounce}%`;
   stageSlime.style.setProperty("--travel-y", `${gravity * 0.32}px`);
   stageSlime.style.setProperty("--squish-scale", String(1.15 - bounce / 250));
+  stageSlime.style.setProperty("--motion-duration", `${1.2 - bounce / 150}s`);
 }
 
 function openSlimePlayground(slimeType) {
@@ -70,7 +71,7 @@ function openSlimePlayground(slimeType) {
   playSound("squish");
 }
 
-document.querySelectorAll(".slime-toy, #slime-blob").forEach((slime) => {
+document.querySelectorAll(".slime-toy").forEach((slime) => {
   slime.addEventListener("click", () => openSlimePlayground(slime.dataset.slime));
 });
 
@@ -84,25 +85,13 @@ stageSlime.addEventListener("click", () => {
   playSound("squish");
 });
 
-// The color buttons in the slime section also open a matching slime playground.
-const slimePreview = document.querySelector("#slime-blob");
-const previewColors = {
-  blue: "classic",
-  pink: "float",
-  purple: "bouncy",
-  green: "wobbly"
-};
-document.querySelectorAll(".color-choice").forEach((choice) => {
-  choice.addEventListener("click", () => {
-    document.querySelectorAll(".color-choice").forEach((button) => {
-      button.classList.remove("selected");
-      button.setAttribute("aria-pressed", "false");
-    });
-    choice.classList.add("selected");
-    choice.setAttribute("aria-pressed", "true");
-    slimePreview.className = `slime-blob slime-${choice.dataset.color}`;
-    slimePreview.dataset.slime = previewColors[choice.dataset.color];
-  });
+// Kneading stretches the dough upward, then lets it squash back down.
+const doughBlob = document.querySelector("#dough-blob");
+doughBlob.addEventListener("click", () => {
+  doughBlob.classList.remove("kneading");
+  void doughBlob.offsetWidth;
+  doughBlob.classList.add("kneading");
+  playSound("squish");
 });
 
 document.querySelectorAll("[data-close-dialog]").forEach((button) => {
@@ -128,7 +117,7 @@ function spawnBubble() {
   bubble.setAttribute("aria-label", "Pop bubble");
   bubble.style.setProperty("--bubble-size", `${size}px`);
   bubble.style.setProperty("--bubble-color", color);
-  bubble.style.setProperty("--bubble-speed", `${4 + Math.random() * 3}s`);
+  bubble.style.setProperty("--bubble-speed", `${9 + Math.random() * 6}s`);
   bubble.style.left = `${Math.random() * 88 + 3}%`;
   bubble.addEventListener("click", () => {
     poppedBubbles += 1;
@@ -145,8 +134,8 @@ function startBubbleGame() {
   bubbleField.replaceChildren();
   poppedBubbles = 0;
   bubbleScore.textContent = "0";
-  for (let index = 0; index < 7; index += 1) spawnBubble();
-  bubbleTimer = window.setInterval(spawnBubble, 700);
+  for (let index = 0; index < 5; index += 1) spawnBubble();
+  bubbleTimer = window.setInterval(spawnBubble, 1400);
 }
 
 document.querySelector("#start-bubble-game").addEventListener("click", () => {

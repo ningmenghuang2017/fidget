@@ -80,24 +80,17 @@
       <p class="section-footnote"><span aria-hidden="true">✳</span> Change the sliders inside a slime to adjust how it moves.</p>
     </section>
 
-    <!-- Pick a color, then press the slime to squish it. -->
-    <section class="section slime-section" id="slime">
-      <div class="slime-copy">
-        <p class="eyebrow">02 / SOMETHING SQUISHY</p>
-        <h2>It’s slime time<span class="heading-dot">.</span></h2>
-        <p>Choose a color and press the slime to squish it. Switch colors whenever you like.</p>
-        <p class="color-label" id="color-label">PICK A COLOR <span aria-hidden="true">↘</span></p>
-        <div class="color-options" role="group" aria-labelledby="color-label">
-          <button class="color-choice selected" type="button" data-color="blue" aria-label="Blue slime" aria-pressed="true"></button>
-          <button class="color-choice color-pink" type="button" data-color="pink" aria-label="Pink slime" aria-pressed="false"></button>
-          <button class="color-choice color-purple" type="button" data-color="purple" aria-label="Purple slime" aria-pressed="false"></button>
-          <button class="color-choice color-green" type="button" data-color="green" aria-label="Green slime" aria-pressed="false"></button>
-        </div>
+    <!-- A click makes the dough stretch and settle back down. -->
+    <section class="section dough-section" id="slime">
+      <div class="dough-copy">
+        <p class="eyebrow">02 / DOUGH KNEAD</p>
+        <h2>Stretchy dough<span class="heading-dot">.</span></h2>
+        <p>Press the dough and watch it stretch up, then down as it settles back.</p>
+        <p class="dough-hint">Tap or press the dough to knead it.</p>
       </div>
-      <div class="slime-playground">
-        <span class="slime-star slime-star-one" aria-hidden="true">✦</span><span class="slime-star slime-star-two" aria-hidden="true">✳</span>
-        <button class="slime-blob slime-blue" id="slime-blob" type="button" data-slime="classic" aria-label="Open the slime playground"></button>
-        <span class="slime-caption">Tap the slime to open its playground</span>
+      <div class="dough-playground">
+        <span class="dough-star dough-star-one" aria-hidden="true">✦</span><span class="dough-star dough-star-two" aria-hidden="true">✳</span>
+        <button class="dough-blob" id="dough-blob" type="button" aria-label="Knead the dough"></button>
       </div>
     </section>
 
