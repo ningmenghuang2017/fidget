@@ -70,13 +70,13 @@ slime.addEventListener("click", () => {
   playSound("squish");
 });
 
-// Show a different happy thought each time the surprise button is pressed.
+// Show a different break idea each time the button is pressed.
 const thoughts = [
-  "You make the world a little brighter just by being you.",
-  "A tiny break can make a big difference.",
-  "You are full of wonderful ideas.",
-  "There is always room for a little more joy.",
-  "You deserve a moment to relax and play."
+  "Try stretching your hands for a few seconds.",
+  "Take a slow breath, then carry on.",
+  "Look away from the screen for a moment.",
+  "Pick a fidget and press it a few times.",
+  "Get a drink of water before your next activity."
 ];
 let thoughtIndex = 0;
 document.querySelector("#thought-button").addEventListener("click", () => {
